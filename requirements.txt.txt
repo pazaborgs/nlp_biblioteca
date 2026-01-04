@@ -1,0 +1,5 @@
+pandas
+google-generativeai
+duckduckgo-search
+googlesearch-python
+openpyxl
