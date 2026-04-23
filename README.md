@@ -1,86 +1,76 @@
-﻿
-# 📚 Sistema Inteligente de Classificação de Livros
+﻿# 📚 Sistema Inteligente de Classificação de Livros
 
 ## 📋 Sobre o Projeto
 
-Este projeto foi desenvolvido durante meu estágio em Ciência de Dados na **UME dos Andradas II**. O objetivo foi modernizar a gestão do acervo da biblioteca escolar, buscando automatizar a classificação de gêneros literários do acervo.
+Este projeto foi desenvolvido durante o estágio em Ciência de Dados na UME dos Andradas II. O objetivo central é modernizar e automatizar a gestão do acervo da biblioteca escolar, substituindo a triagem manual por um fluxo inteligente e escalável.
 
-Utilizando **Processamento de Linguagem Natural (NLP)** e **IA Generativa (LLMs)**, o sistema enriquece os dados dos livros (buscando sinopses na web) e os classifica automaticamente de acordo com o sistema de cores da biblioteca.
- 
- - ex: Preto = Terror, Ouro = Imagéticos, Vermelho = Data Comemorativas...
+Utilizando Processamento de Linguagem Natural (NLP) e IA Generativa (LLMs), o sistema atua em duas frentes: enriquece o banco de dados buscando sinopses na internet e, em seguida, utiliza inteligência artificial para ler esses resumos e classificar os livros automaticamente de acordo com o sistema de cores da biblioteca (ex: Preto = Terror, Ouro = Imagéticos, Vermelho = Datas Comemorativas).
+
+A aplicação foi desenhada para ser 100% cloud-native. Ela se conecta diretamente ao Google Sheets para leitura e escrita, eliminando a necessidade de arquivos locais e garantindo a adequação à LGPD quanto à privacidade dos dados escolares.
 
 ## 🚀 Funcionalidades
 
--   **Enriquecimento de Dados:** Busca automática de sinopses via Web Scraping (DuckDuckGo) para livros que só tinham título e autor.
-    
--   **Pipeline Decisão:** A classificação passa de 1 a 3 fases para ser realizada:
-    
-    1.  **Gatilhos Manuais:** Classificação instantânea por palavras-chave no título dos livros (ex: "Natal" -> Vermelho).
-        
-    2.  **Regra de Negócio:** Identificação de livros padrões imagéticos através de termos chaves na sinopse (ex: "Livro de Imagem" -> Ouro).
-        
-    3.  **IA Generativa:** Último caso, utiliza a API do **Google Gemini** para interpretar sinopses complexas e classificar subjetivamente usando as regras da biblioteca.
-        
--   **Limpeza de Dados:** Scripts regex para padronização de títulos e remoção de duplicatas.
-    
+- **☁️ Integração Cloud:** Leitura e gravação direta em planilhas do Google Sheets utilizando a autenticação nativa do Google Workspace.
+
+- **🔍 Enriquecimento de Dados Automático:** Rotinas de Web Scraping via DuckDuckGo para localizar e extrair sinopses de livros que possuíam apenas metadados básicos (título e autor).
+
+- **🤖 Classificação Direta via LLM:** O coração do sistema. As obras processadas são enviadas diretamente para a API do Google Gemini (modelo Flash Lite, otimizado para alta velocidade e eficiência de custo), que interpreta o contexto da sinopse e define a cor correta baseada nas regras de negócio da biblioteca.
+
+- **🔄 Sincronização Inteligente:** Atualização contínua da base principal na nuvem e geração automática de abas de controle (ex: Novos_Classificados) para facilitar a auditoria do bibliotecário.
 
 ## 🛠️ Tecnologias Utilizadas
 
--   **Linguagem:** Python
-    
--   **Manipulação de Dados:** Pandas
-    
--   **IA & NLP:** Google Generative AI (Gemini 2.0 Flash), Regex
-    
--   **Web Scraping:** DuckDuckGo Search (`ddgs`)
-    
--   **Automação:** Google Colab / Jupyter Notebook
-    
+**Linguagem & Ambiente**
 
-## 📊 Estrutura do Pipeline
+- Python 3
+- Google Colab (Jupyter Notebook)
 
-1.  **Ingestão:** Leitura da base de dados escolar (`.csv`).
-    
-2.  **Pré-processamento:** Limpeza de ruídos nos títulos e autores.
-    
-3.  **Enriquecimento:** Agente de enriquece o conjunto com sinopses na web.
-    
-4.  **Classificação:** O livro passa por camadas de decisão (Lógica -> IA).
-    
-5.  **Output:** Geração de planilha Excel atualizada para a gestão escolar.
-    
+**Manipulação de Dados & Integração**
+
+- pandas
+- gspread e gspread-dataframe (Integração Google Sheets)
+
+**Inteligência Artificial & Web Scraping**
+
+- Google Generative AI SDK (Gemini Flash Lite)
+- ddgs (DuckDuckGo Search)
+- nltk e Expressões Regulares (re) para higienização de texto
+
+## 📊 Arquitetura do Pipeline
+
+O fluxo de processamento ocorre nas seguintes etapas contínuas:
+
+1. Ingestão: Conexão autenticada e extração dinâmica da base de dados direto da planilha escolar.
+2. Pré-processamento: Limpeza de ruídos textuais (padronização de caracteres) e remoção de duplicatas.
+3. Enriquecimento: Agente de busca na web recupera resumos literários para os itens incompletos.
+4. Classificação Generativa: O LLM avalia os metadados e a sinopse recém-adquirida, devolvendo a categoria exata (cor).
+5. Output: Sincronização dos resultados de volta para o Google Sheets, separando os novos itens classificados do acervo histórico.
 
 ## 📦 Como Executar
 
-1.  Clone o repositório:
-    
-    Bash
-    
-    ```
-    git clone https://github.com/pazaborgs/nlp_biblioteca
-    
-    ```
-    
-2.  Instale as dependências:
-    
-    Bash
-    
-    ```
-    pip install -r requirements.txt
-    
-    ```
-    
-3.  Configure sua API Key do Google Gemini no ambiente ou secrets.
-    
-4.  Execute o notebook na pasta `notebooks/`.
-    
+    Nota: Por questões de segurança e proteção de dados (LGPD), o banco de dados oficial da escola não está incluso neste repositório. O script está preparado para ser executado apontando para a sua própria planilha de testes.
+
+1. Clone este repositório:
+
+   ```bash
+   git clone https://github.com/pazaborgs/book_genre_classifier_V1
+   ```
+
+2. Instale as dependências (se for rodar localmente):
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. **Configuração no Google Colab:**
+   - Adicione a sua chave de API na aba _Secrets_ (chavezinha lateral) com o nome `GEMINI_API_KEY` e ative o acesso ao notebook.
+   - Insira a URL da sua planilha do Google Sheets no local indicado no código.
+4. Execute as células. Um pop-up solicitará permissão para acessar o seu Google Drive/Sheets.
 
 ## 📢 Impacto
 
-O projeto reduziu significativamente o tempo de catalogação de novos exemplares e permitiu a padronização do acervo existente. Por se tratar de um assunto bastante subjetivo, mais precisão e assistência especializada são necessárias para transformá-lo em um sistema de produção. Contudo, o protótipo já facilitou o acesso às obras e deu um passo importante na automatização do processo de gestão do acervo.
+O projeto transformou um gargalo administrativo em um processo ágil. O tempo dedicado à catalogação de novos exemplares foi reduzido drasticamente, permitindo a rápida padronização de um acervo histórico. Dada a subjetividade inerente à literatura, a ferramenta atua como um poderoso assistente de triagem de primeira linha para o corpo docente, democratizando o acesso organizado às obras e inserindo automação inteligente na gestão da educação pública.
 
+---
 
-----------
+👉🏼 Autor: Patrick Regis
 
-👉🏼 **Autor:** Patrick Regis
-🔗 **LinkedIn**: www.linkedin.com/in/patrickrgsanjos
+🔗 LinkedIn: linkedin.com/in/patrickrgsanjos

@@ -1,5 +1,30 @@
+# Ambientes virtuais
+venv/
+env/
+.venv/
+
+# Variáveis de ambiente e credenciais
 .env
-.ipynb_checkpoints/
-__pycache__/
-*.key
+.secret
 credentials.json
+token.json
+
+# Arquivos de Dados (Prevenção contra vazamento do Acervo)
+*.csv
+*.xlsx
+*.xls
+*.json
+data/
+outputs/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# OS gerados
+.DS_Store
+Thumbs.db
