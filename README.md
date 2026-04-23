@@ -1,5 +1,7 @@
 ﻿# 📚 Sistema Inteligente de Classificação de Livros
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](<[COLE_AQUI_A_URL_DO_SEU_COLAB](https://colab.research.google.com/drive/1MmDDh5LYc2fZKslsrbpZTeT0DYCeNYJS?usp=sharing)>)
+
 ## 📋 Sobre o Projeto
 
 Este projeto foi desenvolvido durante o estágio em Ciência de Dados na UME dos Andradas II. O objetivo central é modernizar e automatizar a gestão do acervo da biblioteca escolar, substituindo a triagem manual por um fluxo inteligente e escalável.
@@ -73,4 +75,4 @@ O projeto transformou um gargalo administrativo em um processo ágil. O tempo de
 
 👉🏼 Autor: Patrick Regis
 
-🔗 LinkedIn: linkedin.com/in/patrickrgsanjos
+🔗 LinkedIn: [Perfil aqui!](linkedin.com/in/patrickrgsanjos)
