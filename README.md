@@ -75,4 +75,4 @@ O projeto transformou um gargalo administrativo em um processo ágil. O tempo de
 
 👉🏼 Autor: Patrick Regis
 
-🔗 LinkedIn: [Perfil aqui!](linkedin.com/in/patrickrgsanjos)
+🔗 **LinkedIn:** [patrickrgsanjos](https://www.linkedin.com/in/patrickrgsanjos)
