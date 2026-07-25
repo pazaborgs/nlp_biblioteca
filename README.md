@@ -1,6 +1,6 @@
 ﻿# 📚 Sistema Inteligente de Classificação de Livros
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](<[COLE_AQUI_A_URL_DO_SEU_COLAB](https://colab.research.google.com/drive/1MmDDh5LYc2fZKslsrbpZTeT0DYCeNYJS?usp=sharing)>)
+## 🔗 [Link para o Notebook no Colab](https://colab.research.google.com/drive/1MmDDh5LYc2fZKslsrbpZTeT0DYCeNYJS?usp=sharing)
 
 ## 📋 Sobre o Projeto
 
